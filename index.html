@@ -11,22 +11,23 @@
 <body>
 
   <div class="body">
-    <svg width="600" height="600">
-      <circle class="circle1" cx="300" cy="300" r="270"> </circle>
-      <circle class="circle2" cx="300" cy="300" r="270"> </circle>
-    </svg>
-
-
-    <div class="timer container">
-      <h1 id="timer">25:00</h1>
-
-      <button id="start">START</button>
-      <button id="pause">PAUSE</button>
-      <button id="reset">RESET</button>
+    <div class="circle">
+      <svg width="600" height="600">
+        <circle class="circle1" cx="300" cy="300" r="280"> </circle>
+        <circle class="circle2" id="progress" cx="300" cy="300" r="280"> </circle>
+      </svg>
     </div>
-</div>
 
-  <script src="script.js"></script>
+    <div class="timer-container">
+      <h1 id="timer">25:00</h1>
+      <div class="button">
+        <button id="start">START</button>
+        <button id="pause">PAUSE</button>
+        <button id="reset">RESET</button>
+      </div>
+    </div>
+  </div>
+    <script src="script.js"></script>
 </body>
 
 </html>

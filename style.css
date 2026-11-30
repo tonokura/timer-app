@@ -1,15 +1,63 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;   /* 横の真ん中 */
+    align-items: center;       /* 縦の真ん中 */
+}
+
 .circle1{
     fill: none;
     stroke: gray;
-    stroke-width: 10px;
+    stroke-width: 20px;
 }
 
 .circle2{
     fill: none;
     stroke: green;
-    stroke-width: 10px;
+    stroke-width: 20px;
 }
 
-.svg{
-    background-color:aqua
+svg{
+    transform: rotate(-90deg); /*SVG の円の線は 3時の方向から 描かれるので、-90度回して12時から始まるようにします。*/
+}
+
+.body {
+    position: relative;     
+    width: 600px;   
+}
+
+#timer{
+    justify-content: center;
+    font-size: 100px;
+    padding-bottom: 0%;
+    margin-bottom: 20px;
+    transform: translate(0,-30px);
+}
+
+.timer-container {
+    position: absolute;   
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);  
+    text-align: center;
+}
+
+.button{
+    padding: 20px 10px;
+    transform: translate(0,-20px);
+}
+
+#pause{
+    margin-right: 10px;
+    margin-left: 10px;
+    font-size: 20px;
+}
+
+#start{
+    font-size: 20px;
+}
+
+#reset{
+    font-size: 20px;
 }

@@ -1,8 +1,12 @@
-let remainingTime= 25 * 60;
+const totalTime = 25 * 60;
+let remainingTime = totalTime;
 let timerId = null;
 let running = false;
 
-const timerdisplay = document.getElementById('timer');
+const timerdisplay = document.getElementById('timer'); 
+const progressCircle = document.getElementById('progress');//id="progress"の緑の円を取ってくる
+const circumference = 2 * Math.PI * 280; //円周を計算してcircumferenceに保存
+progressCircle.style.strokeDasharray = circumference; //strokeDasharray：点線の長さ　　緑の円の、CSS の、点線の線の長さを、1759 にする
 
 const display = () => {
     const minutes = Math.floor(remainingTime / 60);
@@ -10,6 +14,9 @@ const display = () => {
 
     timerdisplay.textContent =
         `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+    const progress = 1-remainingTime/totalTime; // 残り時間を最初のトータル時間で割ってそれを１から引いて残りの時間の割合を求めている
+    progressCircle.style.strokeDashoffset = -circumference*progress; //strokeDashoffset:円周の線を動かす量
 }
 
 const startbutton = document.getElementById('start');
@@ -53,3 +60,4 @@ resetbutton.addEventListener('click',()=>{
         remainingTime= 25 * 60;
         display()
 });
+
