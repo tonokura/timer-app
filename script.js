@@ -1,3 +1,5 @@
+const alarm = new Audio('alarm.mp3');
+
 const totalTime = 25 * 60;
 let remainingTime = totalTime;
 let timerId = null;
@@ -30,7 +32,8 @@ const tick = () => {
     if (remainingTime <= 0) {
         remainingTime = 0;
         clearInterval(timerId);
-        running = false;
+        running = false;    
+        alarm.play();
     }
     display();
 };
@@ -54,5 +57,7 @@ resetbutton.addEventListener('click', () => {
     running = false;
     remainingTime = totalTime;
     display();
+    alarm.pause();           // 一時停止
+    alarm.currentTime = 0;   // 最初に戻す
 });
 
